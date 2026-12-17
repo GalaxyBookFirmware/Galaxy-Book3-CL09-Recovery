@@ -1,0 +1,47 @@
+BOOK3 ONLY    |    Anapass 0102 configuration restore    |    One attempt
+
+This changes the transplanted OLED panel on the affected Book3, using
+the exact Book4 CL09 donor vector. Do not run on the donor. The native
+Anapass worker erases and rewrites both configuration sectors. It is
+invoked only for CFG. The MCU is checked before and after a zero exit.
+The donor may contain individual factory values. If power or communication
+fails the panel may become inaccessible. Hardware rollback has not been
+verified. The backed-up 010B state already has the display fault.
+
+Before starting
+  Save your work. Use the laptop locally with the lid open, internal
+  panel active and HDMI monitor connected as in the successful check.
+  Keep AC connected and battery at least 30 percent. Close Samsung Update
+  and other panel utilities. Do not start during pending restarts.
+  Use the prepared Book3-Restore folder on the internal drive. If using
+  the zip instead, extract once to a short local path. Use one copy only.
+
+Write
+  Right-click RESTORE-0102.cmd and select Run as administrator.
+  This authorizes a real write immediately after the checks pass.
+  No further typing is needed. Wait for the command file to finish.
+  Do not close either program, lock, sleep, undock, change displays,
+  unplug, restart or interrupt the laptop. Avoid Remote Desktop.
+
+  Three fresh reads must match the exact earlier Book3 malfunctioning
+  baseline, MCU 0203, CFG 010B, TCON, internal connector and Windows EDID.
+  The launcher rechecks Intel output 0, stages a pinned executable, DLL
+  and vector, then records one attempt before running the vendor tool.
+  No Samsung wrapper, reboot or automatic retry. The vendor tool still
+  chooses its own first output. Do not change the topology.
+
+After the command file pauses
+  Keep AC connected. Save the entire Result-* folder, especially STATUS.txt,
+  trace.log, worker logs and the before and after reads. Report the image
+  on the internal display. No need to copy any files from the Book4.
+  If the screen stays black, the old identity remains, the tool stalls,
+  or any step fails, do not reset or retry. Preserve the exact status.
+  Never delete the attempt marker or start the native worker manually.
+  If the worker exits zero, the launcher checks the full 8192-byte image
+  and the entire archived 28672-byte MCU span three times. Exact contents
+  with old Windows identity remain pending review. No protection state
+  or rework exit can be independently certified by this launcher.
+
+VERIFY-AFTER.cmd is a separate read-only follow-up for checking 0102
+after a later planned restart. It never invokes the Anapass worker.
+Do not run it concurrently or as a retry after a failed write.
